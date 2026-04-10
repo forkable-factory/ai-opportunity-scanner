@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Opportunity Scanner</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+<div class="app">
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">AI Opportunity Scanner</span>
+      </div>
+      <nav style="display:flex;align-items:center;gap:4px;">
+        <a href="https://sinkrest.github.io/romans-lab" style="font-size:12px;font-weight:500;color:var(--text-muted);padding:5px 10px;border-radius:var(--radius-sm);border:1px solid transparent;transition:all 0.15s;text-decoration:none;" onmouseover="this.style.borderColor='var(--border-mid)';this.style.background='var(--bg-card-alt)';this.style.color='var(--text)'" onmouseout="this.style.borderColor='transparent';this.style.background='none';this.style.color='var(--text-muted)'">⚗️ Roman's Lab</a>
+        <a href="https://romanmartins.com" target="_blank" style="font-size:11px;color:var(--text-dim);padding:5px 10px;border-radius:var(--radius-sm);border:1px solid transparent;transition:all 0.15s;text-decoration:none;" onmouseover="this.style.color='var(--text-muted)'" onmouseout="this.style.color='var(--text-dim)'">romanmartins.com</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Input -->
+    <section id="input-section">
+      <div class="hero">
+        <h1 class="hero-title">Where should your company use AI?</h1>
+        <p class="hero-sub">Describe your company or team. Get a ranked map of AI opportunities — prioritised by impact, effort, and time to value.</p>
+      </div>
+
+      <form id="scan-form" class="card form-card">
+        <div class="form-grid">
+
+          <div class="form-field full">
+            <label class="field-label" for="f-company">What does your company / team do?</label>
+            <p class="field-hint">Industry, size, what you sell or deliver, core function.</p>
+            <textarea id="f-company" class="textarea" rows="3" placeholder="e.g. B2B SaaS company, 80 people, selling project management software to construction firms. Our customer success team handles onboarding, renewals, and support tickets." required></textarea>
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="f-tasks">Most time-consuming tasks</label>
+            <p class="field-hint">Where does manual effort pile up?</p>
+            <textarea id="f-tasks" class="textarea" rows="3" placeholder="e.g. Writing weekly status reports, triaging support tickets, updating CRM after sales calls, reviewing contracts..."></textarea>
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="f-tools">Current tools & stack</label>
+            <p class="field-hint">What software does the team run on?</p>
+            <textarea id="f-tools" class="textarea" rows="3" placeholder="e.g. Salesforce, Zendesk, Notion, Slack, Google Workspace, custom internal portal..."></textarea>
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="f-goal">Primary goal</label>
+            <p class="field-hint">What are you trying to improve?</p>
+            <select id="f-goal" class="select">
+              <option value="efficiency">Save time / reduce manual work</option>
+              <option value="revenue">Grow revenue / improve conversion</option>
+              <option value="quality">Improve output quality / reduce errors</option>
+              <option value="cost">Reduce costs / headcount</option>
+              <option value="cx">Improve customer experience</option>
+              <option value="speed">Move faster / ship quicker</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="f-ai">Current AI usage</label>
+            <p class="field-hint">Where are you today?</p>
+            <select id="f-ai" class="select">
+              <option value="none">None — starting from scratch</option>
+              <option value="exploring">Exploring — some ad-hoc use</option>
+              <option value="pilot">Pilot — one or two tools in use</option>
+              <option value="scaling">Scaling — AI deployed, want more</option>
+            </select>
+          </div>
+
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary btn-scan">
+            <span class="btn-icon">◈</span> Scan for Opportunities
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Loading -->
+    <div id="loading" class="loading hidden">
+      <div class="scan-animation">
+        <div class="scan-ring"></div>
+        <div class="scan-ring scan-ring-2"></div>
+        <span class="scan-icon">◈</span>
+      </div>
+      <div class="loading-text">
+        <span id="loading-text">Scanning for opportunities...</span>
+        <span class="loading-sub">Analysing processes, data flows, and AI fit</span>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <section id="results-section" class="hidden">
+      <div class="results-header">
+        <div>
+          <p class="results-label">AI Opportunity Map</p>
+          <h2 class="results-title" id="results-title">Opportunity Analysis</h2>
+        </div>
+        <div class="results-actions">
+          <button id="copy-btn" class="btn btn-ghost">Copy</button>
+          <button id="rescan-btn" class="btn btn-ghost">New scan</button>
+        </div>
+      </div>
+
+      <!-- Summary badges -->
+      <div id="summary-badges" class="summary-badges"></div>
+
+      <!-- Opportunity cards -->
+      <div id="opportunity-cards" class="opportunity-cards"></div>
+
+      <!-- Full brief -->
+      <div class="full-brief-header">
+        <span class="section-label">Full analysis</span>
+      </div>
+      <div id="full-brief" class="output-content card"></div>
+
+      <div class="output-footer">
+        <button id="rescan-btn-2" class="btn btn-ghost">New scan</button>
+        <a href="https://ai-scoping-tool.vercel.app" target="_blank" class="btn btn-ghost">Deep-dive with Scoping Tool →</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    Built with <a href="https://claude.ai" target="_blank">Claude</a> ·
+    <a href="https://github.com/sinkrest/ai-opportunity-scanner" target="_blank">GitHub</a> ·
+    <a href="https://romanmartins.com" target="_blank">romanmartins.com</a>
+  </footer>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
